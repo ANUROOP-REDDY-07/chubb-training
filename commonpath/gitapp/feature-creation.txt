@@ -1,1 +1,3 @@
-a new feature is createdqq
+a new feature is created
+
+demonstration of stash
