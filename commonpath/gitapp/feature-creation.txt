@@ -1,3 +1,5 @@
 a new feature is created
 
 demonstration of stash
+
+demo of rebase
