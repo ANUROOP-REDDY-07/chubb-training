@@ -1,0 +1,227 @@
+show dbs
+Langtut          176.00 KiB
+admin             40.00 KiB
+blogapp          188.00 KiB
+career-guidance  304.00 KiB
+config            36.00 KiB
+insurance_db     204.00 KiB
+interviewIQ      124.00 KiB
+leadmind_ai      528.00 KiB
+local            384.00 KiB
+
+
+use ShoppingDB
+switched to db ShoppingDB
+
+db.createCollection("products")
+{ ok: 1 }
+
+
+db.products.insertMany([
+{
+productId: 101,
+name: "Laptop",
+category: "Electronics",
+price: 65000,
+stock: 15,
+brand: "Dell",
+features: ["SSD", "WiFi", "Bluetooth"]
+},
+{
+productId: 102,
+name: "Smartphone",
+category: "Electronics",
+price: 25000,
+stock: 30,
+brand: "Samsung",
+features: ["5G", "Bluetooth", "Touchscreen"]
+},
+
+{
+productId: 103,
+name: "Headphones",
+category: "Electronics",
+price: 2500,
+stock: 50,
+brand: "Sony",
+features: ["Wireless", "Bluetooth"]
+},
+{
+productId: 104,
+name: "Office Chair",
+category: "Furniture",
+price: 8500,
+stock: 20,
+brand: "Featherlite",
+features: ["Adjustable", "Ergonomic"]
+},
+{
+productId: 105,
+name: "Study Table",
+category: "Furniture",
+price: 12000,
+stock: 10,
+brand: "IKEA",
+features: ["Wooden", "Storage"]
+},
+{
+productId: 106,
+name: "Running Shoes",
+category: "Sports",
+price: 4500,
+stock: 40,
+brand: "Nike",
+features: ["Lightweight", "Waterproof"]
+},
+{
+productId: 107,
+name: "Cricket Bat",
+category: "Sports",
+price: 3500,
+stock: 25,
+brand: "MRF",
+features: ["Wooden", "Lightweight"]
+
+},
+{
+productId: 108,
+name: "Smart Watch",
+category: "Electronics",
+price: 8000,
+stock: 35,
+brand: "Samsung",
+features: ["Bluetooth", "Waterproof", "Touchscreen"]
+},
+{
+productId: 109,
+name: "Backpack",
+category: "Accessories",
+price: 1800,
+stock: 60,
+brand: "Puma",
+features: ["Waterproof", "Lightweight"]
+},
+{
+productId: 110,
+name: "Sunglasses",
+category: "Accessories",
+price: 3000,
+stock: 45,
+brand: "Ray-Ban",
+features: ["UV Protection", "Lightweight"]
+}
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b17e4c0b2169689ec94816a'),
+    '1': ObjectId('6b17e4c0b2169689ec94816b'),
+    '2': ObjectId('6b17e4c0b2169689ec94816c'),
+    '3': ObjectId('6b17e4c0b2169689ec94816d'),
+    '4': ObjectId('6b17e4c0b2169689ec94816e'),
+    '5': ObjectId('6b17e4c0b2169689ec94816f'),
+    '6': ObjectId('6b17e4c0b2169689ec948170'),
+    '7': ObjectId('6b17e4c0b2169689ec948171'),
+    '8': ObjectId('6b17e4c0b2169689ec948172'),
+    '9': ObjectId('6b17e4c0b2169689ec948173')
+  }
+}
+
+
+db.products.insert(
+{
+productId: 111,
+name: "Headphones",
+category: "Electronics",
+price: 6500,
+stock: 17,
+brand: "Boat",
+features: ["Connector", "Bluetooth"]
+})
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b17e539b2169689ec948174')
+  }
+}
+
+db.products.find()
+
+db.products.find({productId:105})
+
+db.products.find({category:'Electronics'})
+
+db.products.find({price:{$gt:10000}})
+
+db.products.find({$and:[{price:{$gt:3000}},{price:{$lt:15000}}]})
+
+db.products.find({$and:[{stock:{$gt:20}},{category:{$eq:'Electronics'}}]})
+
+db.products.find({$or:[{category:{$eq:'Sports'}},{category:{$eq:'Furniture'}}]})
+
+db.products.find({},{name:1,brand:1,price:1,_id:0})
+
+db.products.find({},{name:1,price:1}).sort({price:-1}).limit(3)
+
+db.products.updateOne({name:'Laptop'},{$set:{price:60000}})
+
+db.products.updateOne({name:'Smartphone'},{$inc:{price:10}})
+
+db.products.updateMany(
+  { category: "Furniture" },
+  { $mul: { price: 1.15 } }
+)
+
+db.products.updateMany(
+  { category: "Electronics" },
+  { $set: { warranty: "2 Years" } }
+)
+
+db.products.updateOne(
+  { name: "Headphones" },
+  { $addToSet: { features: "Noise Cancellation" } }
+)
+
+db.products.updateOne(
+  { name: "Study Table" },
+  { $pull: { features: "Storage" } }
+)
+
+db.products.deleteOne(
+  { productId: 110 }
+)
+
+db.products.deleteMany(
+  { category: "Sports" }
+)
+
+
+use IndexDemoDB
+
+db.createCollection("employees")
+
+for (let i = 1; i <= 100000; i += 1000) {
+
+    let employees = [];
+    for (let j = i; j < i + 1000; j++) {
+
+        employees.push({
+            employeeId: j,
+            name: "Employee" + j,
+            email: "employee" + j + "@example.com",
+            department: ["IT", "HR", "Finance", "Sales"][j % 4],
+            salary: 30000 + (j % 70000),
+            city: ["Hyderabad", "Mumbai", "Delhi"][j % 3]
+        });
+    }
+
+    db.employees.insertMany(employees);
+}
+
+db.employees.countDocuments()
+
+
+db.employees.createIndex({ email: 1 })
+
+
+db.employees.find({ email:"employee75000@gmail.com" }).explain("executionStats").executionStats
