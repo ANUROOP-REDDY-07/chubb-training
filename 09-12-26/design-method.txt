@@ -1,0 +1,52 @@
+Design Patterns in Software Engineering
+
+1. What are Design Patterns?
+
+Design patterns are reusable, proven solutions to common problems that come up repeatedly during software design and development. Instead of being finished code you can copy and paste directly, a design pattern is more like a blueprint or template that shows how classes and objects should interact to solve a particular structural or behavioral issue.
+
+They were popularized by the "Gang of Four" (GoF) book and are grouped into three main categories:
+- Creational Patterns: Focus on how objects are created (e.g., Singleton, Factory).
+- Structural Patterns: Focus on how classes and objects are composed into larger structures (e.g., Adapter, Decorator).
+- Behavioral Patterns: Focus on communication and responsibility between objects (e.g., Observer, Strategy).
+
+Why use them?
+- They save time by using tried-and-tested approaches instead of reinventing the wheel.
+- They make code easier to maintain, scale, and test.
+- They give developers a shared vocabulary (for example, saying "let's use a Singleton here" immediately explains the design).
+
+
+
+
+A. Singleton Pattern
+What it is:
+The Singleton pattern ensures that a class has only one instance throughout the entire lifetime of an application, and provides a single global point of access to that instance.
+
+
+The class makes its constructor private so no external code can create new objects using "new". Instead, it holds a private static reference to its single instance and exposes a public static method (like getInstance()) that creates the object once and returns the same instance on every future call.
+
+example:
+- Database connection pools, logging services, or application configuration managers where creating multiple instances would waste resources or cause conflicting states.
+
+
+
+B. Factory Method Pattern 
+
+The Factory Method pattern defines an interface or method for creating objects, but lets subclasses or specific logic decide which exact class to instantiate. It separates object creation from the code that actually uses the object.
+
+
+Instead of calling constructors directly everywhere in your code (like new Car() or new Bike()), you call a factory method (like VehicleFactory.createVehicle("car")). The factory handles the creation logic and returns the object through a common interface.
+
+ example:
+- A notification system that sends Email, SMS, or Push notifications. A NotificationFactory creates and returns the right sender object based on user preferences without cluttering the main business logic with if-else creation code.
+
+
+
+C. Observer Pattern
+
+The Observer pattern sets up a one-to-many dependency between objects so that when one object (the Subject) changes its state, all dependent objects (Observers) are automatically notified and updated.
+
+Observers subscribe (register) themselves to a Subject. Whenever an event occurs or data changes in the Subject, it loops through its list of subscribers and calls an update method on each one. Observers can also unsubscribe at any time.
+
+example:
+- A YouTube channel and its subscribers: when a creator uploads a new video (Subject state changes), all subscribed users (Observers) automatically receive a notification.
+- Event listeners in UI frameworks (such as button click handlers).

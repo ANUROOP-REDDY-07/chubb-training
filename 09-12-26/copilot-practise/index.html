@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Simple Calculator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 0, rgb(59 130 246 / 15%), transparent 55%),
+        #0b1120;
+    }
+
+    .calculator {
+      width: min(100%, 360px);
+      padding: 24px;
+      border: 1px solid #263449;
+      border-radius: 24px;
+      background: #111827;
+      box-shadow: 0 24px 70px rgb(0 0 0 / 40%);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .display {
+      display: flex;
+      min-height: 112px;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 16px;
+      border-radius: 16px;
+      background: #0b1120;
+      text-align: right;
+    }
+
+    .previous-operand {
+      min-height: 24px;
+      overflow: hidden;
+      color: #94a3b8;
+      font-size: 1rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .current-operand {
+      overflow: hidden;
+      font-size: clamp(2rem, 12vw, 3rem);
+      font-variant-numeric: tabular-nums;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      min-height: 58px;
+      border: 0;
+      border-radius: 14px;
+      background: #202c3e;
+      color: #f8fafc;
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.2rem;
+      transition: background 120ms ease, transform 120ms ease;
+    }
+
+    button:hover {
+      background: #334155;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .utility {
+      background: #334155;
+    }
+
+    .operator {
+      background: #1d4ed8;
+    }
+
+    .operator:hover {
+      background: #2563eb;
+    }
+
+    .equals {
+      grid-column: span 2;
+      background: #0f9f6e;
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+
+    .equals:hover {
+      background: #10b981;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="calculator" aria-label="Calculator">
+    <h1>Calculator</h1>
+    <section class="display" aria-live="polite" aria-atomic="true">
+      <div class="previous-operand" id="previous-operand"></div>
+      <div class="current-operand" id="current-operand">0</div>
+    </section>
+    <section class="keys" aria-label="Calculator keys">
+      <button class="utility" data-action="clear" aria-label="All clear">AC</button>
+      <button class="utility" data-action="delete" aria-label="Delete last digit">DEL</button>
+      <button class="operator" data-operation="÷" aria-label="Divide">÷</button>
+      <button class="operator" data-operation="×" aria-label="Multiply">×</button>
+      <button data-digit="7">7</button>
+      <button data-digit="8">8</button>
+      <button data-digit="9">9</button>
+      <button class="operator" data-operation="−" aria-label="Subtract">−</button>
+      <button data-digit="4">4</button>
+      <button data-digit="5">5</button>
+      <button data-digit="6">6</button>
+      <button class="operator" data-operation="+" aria-label="Add">+</button>
+      <button data-digit="1">1</button>
+      <button data-digit="2">2</button>
+      <button data-digit="3">3</button>
+      <button data-action="decimal" aria-label="Decimal point">.</button>
+      <button class="zero" data-digit="0">0</button>
+      <button class="equals" data-action="equals" aria-label="Equals">=</button>
+    </section>
+  </main>
+
+  <script>
+    const currentOperandDisplay = document.querySelector("#current-operand");
+    const previousOperandDisplay = document.querySelector("#previous-operand");
+    let currentOperand = "0";
+    let previousOperand = "";
+    let operation = null;
+    let startNewOperand = false;
+
+    function render() {
+      currentOperandDisplay.textContent = currentOperand;
+      previousOperandDisplay.textContent = operation
+        ? `${previousOperand} ${operation}`
+        : "";
+    }
+
+    function reset() {
+      currentOperand = "0";
+      previousOperand = "";
+      operation = null;
+      startNewOperand = false;
+      render();
+    }
+
+    function enterDigit(digit) {
+      if (currentOperand === "Error" || startNewOperand) {
+        currentOperand = digit;
+        startNewOperand = false;
+      } else if (currentOperand === "0") {
+        currentOperand = digit;
+      } else if (currentOperand.replace("-", "").length < 12) {
+        currentOperand += digit;
+      }
+      render();
+    }
+
+    function enterDecimal() {
+      if (currentOperand === "Error" || startNewOperand) {
+        currentOperand = "0.";
+        startNewOperand = false;
+      } else if (!currentOperand.includes(".")) {
+        currentOperand += ".";
+      }
+      render();
+    }
+
+    function calculate() {
+      const left = Number(previousOperand);
+      const right = Number(currentOperand);
+      let result;
+
+      switch (operation) {
+        case "+":
+          result = left + right;
+          break;
+        case "−":
+          result = left - right;
+          break;
+        case "×":
+          result = left * right;
+          break;
+        case "÷":
+          if (right === 0) return null;
+          result = left / right;
+          break;
+        default:
+          return right;
+      }
+
+      return Number.isFinite(result) ? result : null;
+    }
+
+    function chooseOperation(nextOperation) {
+      if (currentOperand === "Error") reset();
+      if (operation && !startNewOperand) {
+        const result = calculate();
+        if (result === null) {
+          currentOperand = "Error";
+          previousOperand = "";
+          operation = null;
+          startNewOperand = true;
+          render();
+          return;
+        }
+        currentOperand = String(Number(result.toPrecision(10)));
+      }
+      previousOperand = currentOperand;
+      operation = nextOperation;
+      startNewOperand = true;
+      render();
+    }
+
+    function showResult() {
+      if (!operation || startNewOperand) return;
+      const result = calculate();
+      if (result === null) {
+        currentOperand = "Error";
+      } else {
+        currentOperand = String(Number(result.toPrecision(10)));
+      }
+      previousOperand = "";
+      operation = null;
+      startNewOperand = true;
+      render();
+    }
+
+    function deleteDigit() {
+      if (currentOperand === "Error" || startNewOperand) {
+        currentOperand = "0";
+        startNewOperand = false;
+      } else {
+        currentOperand = currentOperand.length > 1
+          ? currentOperand.slice(0, -1)
+          : "0";
+        if (currentOperand === "-") currentOperand = "0";
+      }
+      render();
+    }
+
+    document.querySelector(".keys").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+
+      if (button.dataset.digit !== undefined) enterDigit(button.dataset.digit);
+      else if (button.dataset.operation) chooseOperation(button.dataset.operation);
+      else if (button.dataset.action === "decimal") enterDecimal();
+      else if (button.dataset.action === "equals") showResult();
+      else if (button.dataset.action === "clear") reset();
+      else if (button.dataset.action === "delete") deleteDigit();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (/^\d$/.test(event.key)) enterDigit(event.key);
+      else if (event.key === ".") enterDecimal();
+      else if (event.key === "+" || event.key === "-") {
+        chooseOperation(event.key === "-" ? "−" : event.key);
+      } else if (event.key === "*" || event.key === "x" || event.key === "X") {
+        chooseOperation("×");
+      } else if (event.key === "/") {
+        event.preventDefault();
+        chooseOperation("÷");
+      } else if (event.key === "Enter" || event.key === "=") showResult();
+      else if (event.key === "Backspace") deleteDigit();
+      else if (event.key === "Escape") reset();
+    });
+  </script>
+</body>
+</html>

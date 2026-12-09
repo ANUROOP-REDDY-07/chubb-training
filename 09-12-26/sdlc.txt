@@ -1,0 +1,58 @@
+A. What is SDLC?
+The Software Development Life Cycle (SDLC) is a structured process used by engineering teams to design, build, test, and maintain high-quality software. It breaks software creation into clear phases so teams can manage scope, schedules, costs, and risks systematically.
+
+[Planning & Requirements] ──> [Design] ──> [Implementation] ──>
+[Testing] ──> [Deployment] ──> [Maintenance]
+                                                
+
+Typical SDLC phases include:
+
+1) Planning & Requirement Analysis: Gathering business and user needs, checking feasibility, and defining scope.
+2) Design: Creating system architecture, database schemas, APIs, and UI/UX wireframes.
+3) Implementation (Coding): Writing source code according to design specifications and coding standards.
+4) Testing (QA): Verifying functionality, performance, security, and edge cases, and fixing defects.
+5) Deployment: Releasing the build to staging/production environments for end users.
+6) Maintenance: Monitoring performance, applying patches, and rolling out updates after release.
+
+B. What is Agile Methodology and what is Scrum?
+1) Agile Methodology: An iterative and incremental approach to software development that prioritizes working software, customer collaboration, rapid feedback loops, and adaptability to changing requirements over rigid upfront planning. Instead of delivering everything at the end of a long cycle, teams ship small usable increments frequently.
+2) Scrum: One of the most widely used frameworks within Agile. It organizes work into fixed-length iterations called Sprints (typically 1–4 weeks) and defines clear roles (Product Owner, Scrum Master, and Developers), artifacts (Product Backlog, Sprint Backlog, Increment), and events (Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective).
+
+
+C. What is a Planning Meeting in Agile?
+
+A Sprint Planning Meeting (or planning meeting) is a timeboxed session held at the start of a Sprint where the Scrum team aligns on what will be built and how it will be achieved.
+Key outcomes of Sprint Planning:
+1) Define the Sprint Goal: Agree on the primary objective for the upcoming sprint.
+2) Select Backlog Items: Pull high-priority items from the Product Backlog into the Sprint Backlog based on team capacity and past velocity.
+3) Break Down the Work: Split user stories or tasks into concrete technical subtasks, clarify acceptance criteria, and surface dependencies or risks early.
+
+
+D. What is a Daily Standup Meeting in Agile?
+A Daily Standup (also called the Daily Scrum) is a short, timeboxed sync—usually 15 minutes—held at the same time every working day for Developers to inspect progress toward the Sprint Goal and adapt their plan for the next 24 hours.
+Traditionally, each team member shares quick updates on:
+-> What I completed yesterday toward the Sprint Goal.
+-> What I plan to work on today to move items forward.
+-> Any blockers or impediments slowing down progress (so the team or Scrum Master can help resolve them outside the standup).
+
+
+
+-----> whole process of SDLC <------
+
+Requirement Document -- PO / Client
+ Text and Wire frames
+
+Technical Document -- TL and Arch -- Scaling, Availablity, Redudancy, Resilience
+Classes, DB Schema, SQL / NOSQL, API, Logging ......
+
+Planning Meeting
+Start working on the Features -- Coding Phase -- SSEs and SEs -- Sanity Testing
+Checkin the code -- Raise a PR -- Approve -- Deployed -- QA Server
+
+Testing Phase
+QA -- Test -- Int testing, black box testing, load testing, stress tesing, regresstion, automation
+
+Raise Bugs -- Dev will fix bugs -- Green
+
+GO LIVE --- Prod Env
+Prod issues -- Priority -- fix

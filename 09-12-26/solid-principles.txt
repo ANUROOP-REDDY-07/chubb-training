@@ -1,0 +1,68 @@
+SOLID Principles in Object-Oriented Design
+
+SOLID is a set of five basic design principles used in object-oriented programming. They were introduced by Robert C. Martin to help developers write code that is easier to read, test, maintain, and update without breaking existing parts of the system.
+
+
+
+1. S - Single Responsibility Principle (SRP)
+"A class should have only one reason to change."
+
+What it means:
+Every class or module should do only one job. If a class handles too many unrelated things (like business logic, database saving, and sending emails), changing one part can accidentally break the others.
+
+Example:
+- Bad: An Invoice class that calculates the total, saves the record to the database, and emails the receipt to the user.
+- Good: Split it into three separate classes:
+  * InvoiceCalculator (handles the math)
+  * InvoiceRepository (handles saving to the database)
+  * EmailService (handles sending emails)
+
+
+
+2. O - Open/Closed Principle (OCP)
+"Software entities should be open for extension, but closed for modification."
+
+What it means:
+You should be able to add new features to your code without rewriting existing, already-working code. This keeps old features safe from new bugs.
+
+Example:
+- Bad: A DiscountCalculator class with a huge if-else block checking customer types like "REGULAR", "VIP", and "STUDENT". Every new customer type forces you to edit this class.
+- Good: Create a DiscountStrategy interface and make separate classes for each type (RegularDiscount, VipDiscount, StudentDiscount). To add a new discount, you just add a new class.
+
+
+3. L - Liskov Substitution Principle (LSP)
+"Subclasses should be replaceable for their parent classes without breaking the program."
+
+What it means:
+If class B inherits from class A, you should be able to use B anywhere A is expected without causing errors or weird behavior. A child class shouldn't break the rules set by its parent class.
+
+Example:
+- Bad: A Bird parent class with a fly() method, and an Ostrich child class that throws an error when fly() is called because ostriches can't fly.
+- Good: Keep general traits in the Bird class, and move flying into a separate Flyable interface that only flying birds (like Sparrow or Eagle) implement.
+
+
+
+4. I - Interface Segregation Principle (ISP)
+"Clients should not be forced to depend on interfaces they do not use."
+
+What it means:
+Instead of creating one giant interface with dozens of methods, break it down into smaller, more specific interfaces. Classes shouldn't be forced to implement methods they don't actually need.
+
+Example:
+- Bad: A Machine interface with print(), scan(), and fax() methods. A simple BasicPrinter class is forced to implement scan() and fax() as empty dummy methods.
+- Good: Split it into Printer, Scanner, and Fax interfaces. BasicPrinter only implements Printer, while AllInOnePrinter implements all three.
+
+
+
+5. D - Dependency Inversion Principle (DIP)
+"High-level modules should not depend on low-level modules. Both should depend on abstractions."
+
+What it means:
+Your core business logic shouldn't be tightly tied to specific tools or low-level details (like a specific database or payment gateway). Instead, both should rely on interfaces or abstractions so you can swap tools easily.
+
+Example:
+- Bad: An OrderService class that directly creates a new MySQLDatabase() object inside its code. Switching to MongoDB later means rewriting OrderService.
+- Good: OrderService depends on a generic Database interface passed into its constructor. Both MySQLDatabase and MongoDatabase implement that interface, so you can switch them anytime without touching OrderService.
+
+
+
