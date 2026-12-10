@@ -1,0 +1,47 @@
+1. What is Angular?
+Angular is a comprehensive, open-source front-end web application framework developed and maintained by Google. Written primarily in TypeScript, it is designed for building dynamic, enterprise-grade Single-Page Applications (SPAs). Unlike traditional multi-page websites that request a brand-new HTML page from the server on every click, an Angular SPA loads a single HTML shell once and dynamically updates the view in the browser as the user interacts with the app.
+
+Key core parts of Angular include:
+- Components: The fundamental UI building blocks combining HTML templates, CSS styles, and TypeScript logic.
+- Templates & Directives: Extended HTML syntax that allows dynamic data rendering, loops (*ngFor / @for), and conditional display (*ngIf / @if).
+- Services & Dependency Injection: Reusable classes for business logic and API calls that can be injected wherever needed.
+- Angular CLI: A command-line tool used to scaffold projects, generate files, run tests, and create optimized production builds.
+
+
+
+2. Advantages of using Angular Framework.
+- TypeScript-First Development: Angular is built with TypeScript, providing static typing, interfaces, decorators, and strong IDE autocomplete. This catches errors at compile time rather than runtime and makes large codebases much easier to refactor.
+- Full-Featured ("Batteries-Included") Framework: Unlike lightweight UI libraries that require picking third-party packages for basic needs, Angular provides official, tightly integrated tools for routing, reactive and template-driven forms, HTTP communication (HttpClient), internationalization, and testing.
+- Two-Way Data Binding: Angular automatically synchronizes data between the TypeScript component class and the HTML view. When data changes in the code, the UI updates immediately, and when a user types into an input field, the underlying model updates automatically.
+- Built-in Dependency Injection (DI): Angular's hierarchical DI system supplies components and services with the dependencies they need rather than having them instantiate objects manually. This decouples code, promotes reuse, and simplifies unit testing with mock services.
+- Consistent Architecture & Scalability: Because Angular enforces a clear structure (components, services, pipes, guards, standalone APIs/modules), large teams can collaborate seamlessly across enterprise projects without architectural drift.
+- Performance Optimization: Features like Ahead-of-Time (AOT) compilation, tree-shaking, lazy loading, and fine-grained Signals/change detection ensure fast startup times and responsive user interfaces.
+- Cross-Platform Reach: Beyond standard web apps, Angular supports Progressive Web Apps (PWAs), Server-Side Rendering (SSR) for better SEO and initial load speed, and mobile/desktop apps through frameworks like Ionic and Electron.
+
+
+3. What is Component Driven Architecture?
+Component-Driven Architecture (CDA) is a software design pattern in which the entire user interface is decomposed into small, self-contained, independent, and reusable building blocks called components. Instead of separating an application by file technology (all HTML in one place, all JS in another), CDA organizes code by UI feature.
+
+How it works in Angular:
+- Encapsulation: Each Angular component consists of four main parts:
+  1. A TypeScript class (.ts) containing data properties and behavior/logic.
+  2. An HTML template (.html) defining the structure and layout.
+  3. Styles (.css / .scss) scoped specifically to that component so styles do not accidentally leak to other parts of the page.
+  4. A @Component decorator that links them together and defines a custom HTML tag selector (e.g., <app-navbar>).
+- Hierarchical Component Tree: Components are nested inside parent components, forming a tree structure starting from the root component (AppComponent). For example, a page component might contain a HeaderComponent, SidebarComponent, and ProductListComponent, which in turn contains multiple ProductCardComponent instances.
+- Component Communication: Parent components pass data down to child components using @Input() properties, while child components send events/notifications back up to parents using @Output() EventEmitters.
+- Benefits: Components can be reused across different pages, developed independently by different team members, and unit-tested in isolation.
+
+
+4. What is Routing in Angular?
+Routing in Angular is the client-side navigation mechanism provided by the @angular/router package that allows users to move between different views, pages, or states in a Single-Page Application without triggering a full browser reload.
+
+How Angular Routing works and its key features:
+- Route Configuration: Developers define an array of Route objects mapping URL paths (such as /home, /about, or /products) to specific components.
+- RouterOutlet (<router-outlet>): A placeholder directive placed in the template where Angular dynamically renders the component matching the current URL.
+- RouterLink (routerLink): A directive used on anchor tags or buttons to navigate between routes smoothly without refreshing the page, while still updating the browser's URL and history stack (enabling Back and Forward buttons).
+- Route Parameters & Query Params: Supports dynamic URLs (e.g., /users/:id) and query strings (e.g., /search?q=angular) so components can read parameters via ActivatedRoute and load specific data.
+- Lazy Loading: Allows routes to load feature components or modules on demand only when the user navigates to them, dramatically reducing the initial bundle size and speeding up app startup.
+- Route Guards: Functions (such as canActivate or canDeactivate) that run before entering or leaving a route to enforce authentication, role-based authorization, or unsaved-changes warnings.
+- Wildcard & Redirect Routes: Handles default redirects (path: '') and unknown URLs (path: '**') to display custom 404 "Page Not Found" views.
+```[cite: 1]
