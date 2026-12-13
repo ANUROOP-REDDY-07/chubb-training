@@ -6,9 +6,42 @@
 <p>Department :{{department}}</p>
 <p>Experience :{{experience}}</p> -->
 
-<button [disabled]="isDisabled">
+<!-- <button [disabled]="isDisabled">
     edit option
 </button>
 
 
-<a [href]="website">Linkedin website</a>
+<a [href]="website">Linkedin website</a> -->
+
+
+<!-- <p> current salary :{{Salary}} </p>
+
+<button (click)="increaseSalary()">Increase Salary </button>
+<button (click)="decreaseSalary()"> Decrease Salary </button>
+<button (click)="resetSalary()">Reset Salary </button> -->
+
+
+<h2>Update Employee details</h2>
+
+<label>Employee Name:</label>
+<input type="text" [(ngModel)]="employeeName">
+
+<br>
+
+<label>Department:</label>
+<input type="text" [(ngModel)]="department">
+
+<br>
+
+<label>Salary:</label>
+<input type="number" [(ngModel)]="salary">
+
+<br>
+
+
+
+<h3>updated employee details</h3>
+
+<p> Name:{{employeeName}} </p>
+<p> Dept:{{department}} </p>
+<p> salary:{{salary}}</p>
