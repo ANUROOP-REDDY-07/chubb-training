@@ -1,0 +1,20 @@
+
+<h2>Parent Component – Result Summary</h2>
+
+<p>Student Name: {{ name }}</p>
+<p>Total Marks: {{ totalMarks() }} / 300</p>
+<span class="value bold">{{ percentage() | number: '1.2-2' }}%</span>
+<p>Result: {{ result() }}</p>
+
+<hr />
+
+<app-student
+  [mathematicsInput]="marks().mathematics"
+  [scienceInput]="marks().science"
+  [englishInput]="marks().english"
+  (marksChange)="onMarksChange($event)"
+  (resetMarks)="onResetMarks()"
+/>
+
+
+<app-product-list />

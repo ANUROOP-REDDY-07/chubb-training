@@ -1,0 +1,83 @@
+<p>product-list works!</p>
+
+<button type="button" (click)="toggleShowProducts()">
+  {{ showProducts ? 'Hide Products' : 'Show Products' }}
+</button>
+
+<hr />
+
+@if (showProducts) {
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>S.NO</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (p of products; track p.id) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.price }}</td>
+          <td>{{ p.stock }}</td>
+          <td>
+            @if (p.stock > 5) {
+              In Stock
+            } @else if (p.stock >= 1 && p.stock <= 5) {
+              Low Stock
+            } @else {
+              Out of Stock
+            }
+          </td>
+          <td>
+            <button type="button" (click)="deleteProduct(p.id)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8">No products available</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p>Products list is hidden.</p>
+}
+
+<br />
+
+<button type="button" (click)="clearAllProducts()">Clear all Products</button>
+
+<hr />
+
+<h3>Category Info</h3>
+<div>
+  <button type="button" (click)="selectCategory('Electronics')">Electronics</button>
+  <button type="button" (click)="selectCategory('Accessories')">Accessories</button>
+  <button type="button" (click)="selectCategory('Furniture')">Furniture</button>
+</div>
+
+@switch (selectedCategory) {
+  @case ('Electronics') {
+    <p><strong>Electronics:</strong> Devices like laptops, smartphones, and displays.</p>
+  }
+  @case ('Accessories') {
+    <p><strong>Accessories:</strong> Peripherals and add-ons like keyboards, mice, and cables.</p>
+  }
+  @case ('Furniture') {
+    <p><strong>Furniture:</strong> Workspace essentials like desks, chairs, and storage.</p>
+  }
+  @default {
+    <p>Select a category to view details.</p>
+  }
+}

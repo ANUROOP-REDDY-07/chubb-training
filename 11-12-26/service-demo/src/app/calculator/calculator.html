@@ -1,0 +1,14 @@
+<label for="a">Enter first number:</label>
+<input id="a" type="number" [(ngModel)]="a" />  <br> <br>
+
+<label for="b">Enter second number:</label> 
+<input id="b" type="number" [(ngModel)]="b" />
+
+<div>
+  <button type="button" (click)="add()">Add</button> <br>
+  <button type="button" (click)="subtract()">Subtract</button> <br>
+  <button type="button" (click)="multiply()">Multiply</button> <br>
+  <button type="button" (click)="divide()">Divide</button> <br>
+</div>
+
+<p>Result: {{ result() }}</p>
