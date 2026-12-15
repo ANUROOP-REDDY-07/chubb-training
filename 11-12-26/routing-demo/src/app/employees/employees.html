@@ -1,1 +1,7 @@
-<p>employees works!</p>
+<p>employees</p>
+
+@for(emp of employees;track emp.id){
+
+    <p>{{emp.id}}-{{emp.name}}</p>
+    <a [routerLink]="['/employees',emp.id]">view Details</a>
+}

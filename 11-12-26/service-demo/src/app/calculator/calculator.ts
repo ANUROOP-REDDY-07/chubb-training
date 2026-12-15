@@ -12,21 +12,21 @@ export class Calculator {
 
   a: number | null = null;
   b: number | null = null;
-  result = this.calcService.serviceResult;
+  result = this.calcService.result;
 
   add() {
-    this.calcService.serviceAdd(this.a ?? 0, this.b ?? 0);
+    this.calcService.add(this.a ?? 0, this.b ?? 0);
   }
 
   subtract() {
-    this.calcService.serviceSubtract(this.a ?? 0, this.b ?? 0);
+    this.calcService.subtract(this.a ?? 0, this.b ?? 0);
   }
 
   multiply() {
-    this.calcService.serviceMultiply(this.a ?? 0, this.b ?? 0);
+    this.calcService.multiply(this.a ?? 0, this.b ?? 0);
   }
 
   divide() {
-    this.calcService.serviceDivide(this.a ?? 0, this.b ?? 0);
+    this.calcService.divide(this.a ?? 0, this.b ?? 0);
   }
 }

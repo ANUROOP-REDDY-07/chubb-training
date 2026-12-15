@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -6,4 +7,18 @@ import { Component } from '@angular/core';
   styleUrl: './employee-details.css',
   templateUrl: './employee-details.html',
 })
-export class EmployeeDetails {}
+export class EmployeeDetails {
+  activatedRoute=inject(ActivatedRoute);
+
+  router=inject(Router)
+
+  empId=this.activatedRoute.snapshot.paramMap.get('id');
+
+  goBack(){
+    this.router.navigate(['/employees']);
+  }
+
+
+
+
+}
