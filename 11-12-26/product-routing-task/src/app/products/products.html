@@ -1,0 +1,10 @@
+<p>products</p>
+
+@for(p of products;track p.id){
+    <div>
+    <p>{{p.id}}--{{p.name}}--{{p.price}}</p>
+    
+    <a [routerLink]="['/products',p.id]">Click here</a>
+
+    </div>
+}
