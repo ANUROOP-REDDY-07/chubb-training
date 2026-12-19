@@ -1,0 +1,61 @@
+<div>
+  <p>
+    <strong>Departments:</strong>
+    @for (cat of categories; track cat) {
+      <span>{{ cat }}</span>
+      @if (!$last) { | }
+    }
+  </p>
+
+  <hr>
+
+  <section>
+    <h2>Welcome to the Storefront</h2>
+    <p>
+      Big savings on tech, books, study gear, and learning tracks.
+      <a routerLink="/courses">Browse Courses</a>
+    </p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h3>Today's Deals</h3>
+    <table border="1" cellpadding="8">
+      <tr>
+        @for (item of deals; track item.id) {
+          <td>
+            <p><strong>{{ item.tag }}</strong></p>
+            <p>{{ item.title }}</p>
+            <p>{{ item.category }}</p>
+            <p>{{ item.price }}</p>
+            <p><a routerLink="/courses">Shop now</a></p>
+          </td>
+        }
+      </tr>
+    </table>
+  </section>
+
+  <br>
+
+  <section>
+    <h3>Recommended for You</h3>
+    <table border="1" cellpadding="8">
+      <tr>
+        @for (item of recommendations; track item.id) {
+          <td>
+            <p><small>{{ item.tag }}</small></p>
+            <p>{{ item.title }}</p>
+            <p>{{ item.category }}</p>
+            <p>{{ item.price }}</p>
+            <p><a routerLink="/dashboard">View more</a></p>
+          </td>
+        }
+      </tr>
+    </table>
+  </section>
+
+  <br>
+
+
+</div>
