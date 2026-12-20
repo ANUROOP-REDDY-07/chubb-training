@@ -1,0 +1,30 @@
+<h2>day-pick exercise</h2>
+
+<div>
+
+@for(i of days;track i){
+    <button (click)="setDay(i)">{{i}}</button>
+}
+
+</div>
+
+@switch(day()){
+    @case(1){
+        <p>Monday</p>
+    }@case(2){
+        <p>Tuesday</p>
+    }@case(3){
+        <p>Wednesday</p>
+    }@case(4){
+        <p>Thursday</p>
+    }@case(5){
+        <p>Friday</p>
+    }@case(6){
+        <p>Saturday</p>
+    }@case(7){
+        <p>Sunday</p>
+    }@default{
+        <p>Invalid day</p>
+    }
+}
+

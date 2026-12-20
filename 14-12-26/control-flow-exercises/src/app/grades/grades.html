@@ -1,0 +1,30 @@
+
+<h1>Student-Grades</h1>
+
+<table padding="10" border="1">
+    <tr>
+        <th>Name</th>
+        <th>Marks</th>  
+        <th>Grade</th> 
+    </tr>
+    @for(s of students;track s.name){
+        <tr>
+            <td>{{s.name}}</td>
+            <td>{{s.marks}}</td>
+            <td>
+                @if(s.marks>=90){
+                    A+
+                }@else if(s.marks>=75 && s.marks<90){
+                    A
+                }@else if(s.marks>=60 && s.marks<75){
+                    B
+                }@else if(s.marks>=35 && s.marks<60){
+                    C
+                }@else{
+                    F
+                }
+            </td>
+        </tr>
+    }
+    
+</table>

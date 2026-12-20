@@ -1,0 +1,36 @@
+<h2>city-management</h2>
+
+
+<button (click)="toggleShow()">{{show?'Hide':'Show'}} Cities</button>
+
+@if(show){
+    <table padding="10" border="1">
+    <tr>
+        <th>index</th>
+        <th>City</th>
+        <th>delete button</th>
+
+    </tr>
+    @for(c of cities;track c){
+        <tr>
+            <td>{{$index}}</td>
+            <td>{{c}}</td>
+            <td><button (click)="deleteCity(c)">Delete</button></td>
+        </tr>
+    }
+    @empty{
+        <tr>
+            <td colspan="3">No cities available</td>
+        </tr>
+    }
+</table>
+}
+@else{
+    <p>cities table is hidden</p>
+}
+
+
+
+<button (click)="removeAllCities()">Remove All Cities</button>
+
+

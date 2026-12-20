@@ -1,0 +1,84 @@
+<h2>Employee Skills Registration</h2>
+
+<form [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+  <label for="empName">Employee Name:</label>
+  <input id="empName" type="text" formControlName="name" />
+
+  <h3>Technical Skills</h3>
+  <div formArrayName="skills">
+    @for (skill of skills.controls; track skill) {
+      <div>
+        <label>Skill {{ $index + 1 }}:</label>
+        <input type="text" [formControlName]="$index" />
+        <button type="button" (click)="removeSkill($index)">Remove</button>
+      </div>
+      <br />
+    } @empty {
+      <p>No skills added.</p>
+    }
+  </div>
+
+  <button type="button" (click)="addSkill()">Add Skill</button>
+
+  <br /><br />
+
+  <h3>Addresses ({{ address.length }} / {{ maxAddresses }})</h3>
+  <div formArrayName="address">
+    @for (addrGroup of address.controls; track addrGroup) {
+      <div [formGroupName]="$index">
+        <h4>Address {{ $index + 1 }}</h4>
+
+        <label>Street:</label>
+        <input type="text" formControlName="street" />
+
+        <label>City:</label>
+        <input type="text" formControlName="city" />
+
+        <label>State:</label>
+        <input type="text" formControlName="state" />
+
+        <label>ZIP:</label>
+        <input type="text" formControlName="zip" />
+
+        <button type="button" (click)="removeAddress($index)">
+          Remove Address
+        </button>
+      </div>
+      <br />
+    } @empty {
+      <p>No addresses added.</p>
+    }
+  </div>
+
+  <button
+    type="button"
+    (click)="addAddress()"
+    [disabled]="address.length >= maxAddresses"
+  >
+    Add Address
+  </button>
+
+  @if (address.length >= maxAddresses) {
+    <p>Maximum of {{ maxAddresses }} addresses reached.</p>
+  }
+
+  <br /><br />
+    
+
+  <button
+    type="button"
+    (click)="clearAllAddresses()"
+    [disabled]="address.length === 0"
+  >
+    Clear All Addresses
+  </button>
+ 
+  <br><br>
+
+  <button type="submit" [disabled]="employeeForm.invalid">Submit</button>
+</form>
+
+<hr />
+
+<h3>Live Form Data</h3>
+<pre>{{ employeeForm.value | json }}</pre>

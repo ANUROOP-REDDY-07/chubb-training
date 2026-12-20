@@ -1,0 +1,28 @@
+<p>products table</p>
+
+<table padding="10" border=""1>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Stock</th>
+        <th>status</th>
+        <th>purchase</th>
+    </tr>
+    @for(p of products;track p.id){
+        <tr>
+            <td>{{p.id}}</td>
+            <td>{{p.name}}</td>
+            <td>{{p.stock}}</td>
+            <td>
+                @if(p.stock>5){
+                    In Stock
+                }@else if(p.stock>=1 && p.stock<=5){
+                    Low Stock
+                }@else{
+                    Out of Stock
+                }
+            </td>
+            <td> <button [disabled]="p.stock === 0" (click)="purchaseProduct(p.id)">{{p.stock!==0?'purchase':'out of stock'}} </button></td>
+        </tr>
+    }
+</table>

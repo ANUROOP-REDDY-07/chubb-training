@@ -1,0 +1,39 @@
+<h2>Employee-work-experience</h2>
+
+<form [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+  <label for="employeeName">Employee Name</label>
+  <input id="employeeName" type="text" formControlName="employeeName" />
+
+  <label for="email">Email</label>
+  <input id="email" type="text" formControlName="email" />
+
+  <div formArrayName="experience">
+    @for (expGp of getExperience().controls; track expGp; let i = $index) {
+      <div [formGroupName]="i">
+        <h3>experience {{ i + 1 }}</h3>
+        <button type="button" (click)="removeExperience(i)">remove</button>
+
+        <label>Company Name</label>
+        <input type="text" formControlName="companyName" />
+
+        <label>Designation</label>
+        <input type="text" formControlName="designation" />
+
+        <label>Years of Experience</label>
+        <input type="number" min="0" formControlName="yearsOfExperience" />
+
+        <label>Previous Salary</label>
+        <input type="number" min="0" formControlName="previousSalary" />
+      </div>
+    }
+  </div>
+
+  <br />
+  <button type="button" (click)="addExperience()">add Experience</button>
+
+  <p>Total companies : {{ totalCompanies() }}</p>
+
+  <p>Total Experience: {{ totalExperienceYears() }}</p>
+
+  <button type="submit">Submit</button>
+</form>
