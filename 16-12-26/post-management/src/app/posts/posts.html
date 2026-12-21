@@ -1,0 +1,27 @@
+<h1>post management</h1>
+
+<p>{{message()}}</p>
+
+<button (click)="loadUsers()">GetAllPosts</button> <br>
+@if(loadTrue()){
+    @for(p of posts();track p.id){
+        <div>
+            <p>userId:{{p.userId}}</p> 
+            <p>id:{{p.id}}</p> 
+            <p>title:{{p.title}}</p> 
+            <p>body:{{p.body}}</p> 
+            <hr>
+        </div>
+    }
+
+}@else{
+    <p>unable to load the posts</p>
+}
+
+<button (click)="getPostByID(5)">GetPostByID</button>  <br>
+
+<!-- <button (click)="create()">Create post</button>   <br> -->
+
+<!-- <button (click)="update()">update Post</button>   <br>  -->
+
+ <button (click)="delete(3)">delete post</button> 

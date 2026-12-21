@@ -1,0 +1,37 @@
+<h2>Available Courses</h2>
+
+<p>
+  <a href="javascript:void(0)" (click)="selectCategory('All')">All</a> |
+  <a href="javascript:void(0)" (click)="selectCategory('Development')">Development</a> |
+  <a href="javascript:void(0)" (click)="selectCategory('Cloud')">Cloud</a> |
+  <a href="javascript:void(0)" (click)="selectCategory('Database')">Database</a>
+</p>
+
+<p>Selected category: {{ selectedCategory }}</p>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Course</th>
+      <th>Category</th>
+      <th>Duration</th>
+      <th>Fee</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (c of filteredCourses; track c.id) {
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.category }}</td>
+        <td>{{ c.duration }}</td>
+        <td>{{ c.fee }}</td>
+        <td>
+          <a [routerLink]="['/courses', c.id]">View Details</a>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

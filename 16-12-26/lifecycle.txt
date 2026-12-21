@@ -1,0 +1,77 @@
+Angular Component Lifecycle Notes
+
+
+Every Angular component goes through a set order of stages from the moment it gets created until it gets removed from the page. Knowing what runs when makes it a lot easier to decide where to put API calls, DOM logic, or cleanup code without running into weird bugs or memory leaks.
+
+
+1. constructor
+
+When: Right when Angular creates the component class, before any inputs are passed in or the HTML is rendered.
+
+What it's for: Injecting services (via inject() or constructor params) and setting up basic default variables.
+
+Watch out: Don't put heavy logic, HTTP requests, or anything relying on @Input() values here—those inputs aren't ready yet.
+
+
+
+2. ngOnChanges
+
+When: Runs right before ngOnInit (if the component actually has inputs) and again every time an @Input() reference changes.
+
+What it's for: Reacting to updated input data. Angular passes a SimpleChanges object so you can compare the old value, the new value, and whether it's the first change.
+
+
+
+3. ngOnInit
+
+When: Runs once right after the first ngOnChanges (or straight after the constructor if there are no inputs). At this point, all initial inputs are ready.
+
+What it's for: Your main setup logic—fetching initial data from a service, starting subscriptions, or setting up initial state.
+
+
+
+4. Change Detection, Content, and View Hooks
+
+During change detection, Angular checks the component's state, any projected content (<ng-content>), and the component's own template view in this order:
+
+
+
+- ngDoCheck: Runs on every single change detection cycle. Only really needed if you have to manually catch a change that Angular misses on its own. Keep it fast so you don't slow down the app.
+
+- ngAfterContentInit: Runs once after external content projected via <ng-content> is initialized.
+
+- ngAfterContentChecked: Runs every time Angular checks that projected content.
+
+- ngAfterViewInit: Runs once after the component's own HTML template and any child components (@ViewChild) finish rendering. Safe place to touch the DOM or third-party UI libraries.
+
+- ngAfterViewChecked: Runs every time Angular checks the component's view and child views. Be careful not to change bound variables directly in here, or you'll trigger an infinite check loop.
+
+
+
+5. ngOnDestroy
+
+When: Runs once right before Angular destroys the component and removes it from the DOM.
+
+What it's for: Cleaning up after yourself—unsubscribing from observables, clearing setInterval/setTimeout timers, and removing manual event listeners so you don't leak memory.
+
+
+
+Quick Order Cheat Sheet:
+
+1. constructor -> Class created, inject services
+
+2. ngOnChanges -> Inputs arrive or update
+
+3. ngOnInit -> Component initialized, fetch data
+
+4. ngDoCheck -> Custom change detection
+
+   -> ngAfterContentInit -> <ng-content> ready (once)
+
+   -> ngAfterContentChecked -> <ng-content> checked
+
+   -> ngAfterViewInit -> Template & child views ready (once)
+
+   -> ngAfterViewChecked -> Template & child views checked
+
+5. ngOnDestroy -> Component removed, clean up resources
